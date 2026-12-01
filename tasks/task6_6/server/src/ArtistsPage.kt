@@ -11,17 +11,23 @@ suspend fun RoutingCall.artistsPage() {
         // Write code here that acquires details of all the artists,
         // sorted by name, and then passes these details in a map
         // to respondTemplate()
-        val artists=ArtistTable.selectAll().orderBy(ArtistTable.artistName to SortOrder.ASC)
-        /*println("count: ${artists.count()}")
-        for(art in artists)
-        {
-            println(art[ArtistTable.artistName])
-        }*/
+
+
+        //DSL method
+        /*val artists=ArtistTable.selectAll().orderBy(ArtistTable.artistName to SortOrder.ASC)
         val results=artists.map{ row ->
             mapOf("id" to row[ArtistTable.id], "artistName" to row[ArtistTable.artistName], "isSolo" to row[ArtistTable.isSolo], "info" to row[ArtistTable.info])
+        }*/
+
+        //DAO method (note that the name is Artist.name, not Artist.artistName)
+        val artists=Artist.all().sortedBy{it.name}
+        val results=artists.map{ row ->
+            mapOf("id" to row.id, "artistName" to row.name, "isSolo" to row.isSolo, "info" to row.info)
         }
+
+
         //NB:
-        //using this map (i.e. turning the artists structure which is a Query type into something with a normal indexer like a map) seems to be the only way to reliably access the contents of the artists query result
+        //using this map strategy (i.e. turning the artists structure which is a Query type into something with a normal indexer like a map) seems to be the only way to reliably access the contents of the artists query result
         //you can print out the entire row using {{ item }} (after doing a {% for item in artists %}) but I can't find a way to retrieve the elements individually from the ResultRow object
         respondTemplate("artists.peb", mapOf("artists" to results))
     }
