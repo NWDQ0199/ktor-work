@@ -12,14 +12,12 @@ suspend fun RoutingCall.artistsPage() {
         // sorted by name, and then passes these details in a map
         // to respondTemplate()
 
-
-        //DSL method
+        //DSL method (note that the name is ArtistTable.artistName not ArtistTable.name)
         /*val artists=ArtistTable.selectAll().orderBy(ArtistTable.artistName to SortOrder.ASC)
         val results=artists.map{row->mapOf("id" to row[ArtistTable.id], "artistName" to row[ArtistTable.artistName], "isSolo" to row[ArtistTable.isSolo], "info" to row[ArtistTable.info])}*/
 
-        //DAO method (note that the name is Artist.name, not Artist.artistName)
+        //DAO method
         val artists=Artist.all().sortedBy{it.name}
-        //print("type: ${Artist.all()::class.java.typeName}") //org.jetbrains.exposed.v1.jdbc.IterableExKt$mapLazy$1
 
         respondTemplate("artists.peb", mapOf("artists" to artists))
     }
