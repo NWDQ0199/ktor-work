@@ -26,3 +26,8 @@ suspend fun RoutingCall.artistsPage() {
         respondTemplate("artists.peb", mapOf("artists" to results))
     }
 }
+//the following documentation may be useful
+//https://pebbletemplates.io/wiki/guide/basic-usage/
+//https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-query/index.html
+//https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-result-row/index.html?query=class%20ResultRow
+//https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-sort-order/index.html
