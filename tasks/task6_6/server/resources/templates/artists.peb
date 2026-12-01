@@ -7,7 +7,7 @@
 {% for item in artists %}
     <ul>
         <li>
-            name: {{ item.artistName }}
+            name: {{ item.name }}
             <ul>
                 <li>solo: {{ item.isSolo }}</li>
                 <li>info: {{ item.info}}</li>

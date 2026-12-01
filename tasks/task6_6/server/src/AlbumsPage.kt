@@ -9,6 +9,9 @@ suspend fun RoutingCall.albumsPage() {
         // Write code here that acquires details of all the albums,
         // sorted by artist name and then year, and then passes these
         // details in a map to respondTemplate()
-        respondTemplate("albums.peb", emptyMap())
+
+        val comparator = compareBy<Album> { it.artist.name }.thenBy { it.year }
+        val albums=Album.all().sortedWith(comparator)
+        respondTemplate("albums.peb", mapOf("albums" to albums))
     }
 }

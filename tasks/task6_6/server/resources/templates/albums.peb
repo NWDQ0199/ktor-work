@@ -4,4 +4,18 @@
 <h1>Albums</h1>
 {# Write code here to display album details in a table #}
 {# Table columns should be artist name, album title, year of release #}
+<table>
+    <tr>
+        <th>Artist Name</th>
+        <th>Album Title</th>
+        <th>Year of release</th>
+    </tr>
+    {% for item in albums %}
+    <tr>
+        <td>{{ item.artist.name }}</td>
+        <td>{{ item.title }}</td>
+        <td>{{ item.year }}</td>
+    </tr>
+    {% endfor %}
+</table>
 {% endblock %}
