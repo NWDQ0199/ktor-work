@@ -1,6 +1,21 @@
-{# Task 6.6 #}
+{# Task 6.7 #}
 {% extends "base.peb" %}
 {% block main %}
 <h1>Artists</h1>
 {# Write code here to display artist names as an unordered list #}
+{% if artists.size > 0 %}
+{% for item in artists %}
+    <ul>
+        <li>
+            name: {{ item.name }}
+            <ul>
+                <li>solo: {{ item.isSolo }}</li>
+                <li>info: {{ item.info}}</li>
+            </ul>
+        </li>
+    </ul>
+{% endfor %}
+{% else %}
+<p>No data available!</p>
+{% endif %}
 {% endblock %}
