@@ -7,11 +7,7 @@
 {% for item in artists %}
     <ul>
         <li>
-            name: {{ item.name }}
-            <ul>
-                <li>solo: {{ item.isSolo }}</li>
-                <li>info: {{ item.info}}</li>
-            </ul>
+            {{ item.name }}
         </li>
     </ul>
 {% endfor %}
@@ -19,3 +15,5 @@
 <p>No data available!</p>
 {% endif %}
 {% endblock %}
+{# note that this has been modified from task 6.6 and is not a direct copy #}
+{# as the tests are made for a different page layout #}
